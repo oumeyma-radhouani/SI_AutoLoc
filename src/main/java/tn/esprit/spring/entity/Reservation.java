@@ -1,5 +1,6 @@
 package tn.esprit.spring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -28,11 +29,17 @@ public class Reservation {
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;
 
+    @JsonIgnore
+
     @ManyToOne
     private Client client;
 
+    @JsonIgnore
+
     @ManyToOne
     private Vehicule vehicule;
+
+    @JsonIgnore
 
     @OneToOne
     private Contrat contrat;

@@ -27,9 +27,9 @@ public class AgenceController {
     public List<Agence> listerTous() {
         return agenceService.listerTous();
     }
+
     @PutMapping("/mettreajours")
-    public Agence mettreAjour(@PathVariable Long id, @RequestBody Agence agence) {
-        agence.setIdAgence(id);
+    public Agence mettreAjour( @RequestBody Agence agence) {
         return agenceService.mettreAjour(agence);
     }
     @DeleteMapping("/deleteAgence")

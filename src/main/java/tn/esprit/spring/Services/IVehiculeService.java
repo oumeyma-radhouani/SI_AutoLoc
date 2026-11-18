@@ -10,4 +10,8 @@ public interface IVehiculeService {
     List<Vehicule> listerTous();
     Vehicule mettreAjour(Vehicule vehicule);
     void supprimer(Long id);
+
+    Vehicule affecterVehiculeEquipement(long idv, long ide);
+    Vehicule affecterVehiculeMaintenance(long idv, long idm);
+
 }

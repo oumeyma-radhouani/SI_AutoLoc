@@ -30,7 +30,7 @@ public class VehiculeController {
     }
 
     @PutMapping("/updatevehicules")
-    public Vehicule mettreAjour(@PathVariable Long id, @RequestBody Vehicule vehicule) {
+    public Vehicule mettreAjour( @RequestBody Vehicule vehicule) {
         return vehiculeService.mettreAjour(vehicule);
     }
 
@@ -38,4 +38,10 @@ public class VehiculeController {
     public void supprimer(@PathVariable Long id) {
         vehiculeService.supprimer(id);
     }
+    @PutMapping("/affecterVehiculeEq/{idv}/{ide}")
+    public Vehicule affecterVehiculeEquipement(@PathVariable Long idv, @PathVariable Long ide) {
+        return vehiculeService.affecterVehiculeEquipement(idv, ide);
+    }
+
+
 }

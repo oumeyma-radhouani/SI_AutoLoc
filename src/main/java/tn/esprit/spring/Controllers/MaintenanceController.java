@@ -30,7 +30,7 @@ public class MaintenanceController {
     }
 
     @PutMapping("/updatemaintenance")
-    public Maintenance mettreAjour(@PathVariable Long id, @RequestBody Maintenance maintenance) {
+    public Maintenance mettreAjour( @RequestBody Maintenance maintenance) {
         return maintenanceService.mettreAjour(maintenance);
     }
 

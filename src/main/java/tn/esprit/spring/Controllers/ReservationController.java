@@ -29,12 +29,12 @@ public class ReservationController {
     }
 
     @PutMapping("/updatereservation")
-    public Reservation mettreAjour(@PathVariable Long id, @RequestBody Reservation reservation) {
+    public Reservation mettreAjour(@RequestBody Reservation reservation) {
         return reservationService.mettreAjour(reservation);
     }
 
-    @DeleteMapping("/deletereservation")
-    public void supprimer(@PathVariable Long id) {
+    @DeleteMapping("/deletereservation/{id}")
+    public void supprimer(@PathVariable Long id)  {
         reservationService.supprimer(id);
     }
 }

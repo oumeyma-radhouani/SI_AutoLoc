@@ -32,7 +32,7 @@ public class EquipmentController {
     }
 
     @PutMapping("/mettreajourequipement")
-    public Equipement mettreAjour(@PathVariable Long id, @RequestBody Equipement equipement) {
+    public Equipement mettreAjour( @RequestBody Equipement equipement) {
         return equipementService.mettreAjour(equipement);
     }
 

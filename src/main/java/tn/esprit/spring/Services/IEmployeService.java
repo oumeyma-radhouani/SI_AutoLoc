@@ -11,4 +11,9 @@ public interface IEmployeService {
     List<Employe> listerTous();
     Employe mettreAjour(Employe employe);
     void supprimer(Long id);
+
+    Employe affecterEmployeAgence(long iA , long idE);
+
+
+
 }

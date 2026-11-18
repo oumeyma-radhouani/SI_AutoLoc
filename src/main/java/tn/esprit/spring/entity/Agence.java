@@ -1,5 +1,6 @@
 package tn.esprit.spring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -27,6 +28,8 @@ public class Agence {
 
     @OneToMany(mappedBy = "agence" )
     private List<Vehicule> vehicules = new ArrayList<>();
+
+    @JsonIgnore
 
     @OneToMany(mappedBy = "agence")
     private List<Employe> employes = new ArrayList<>();

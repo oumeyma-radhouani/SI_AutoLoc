@@ -1,5 +1,6 @@
 package tn.esprit.spring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -29,6 +30,8 @@ public class Contrat {
 
     @OneToOne(mappedBy = "contrat", cascade = CascadeType.ALL )
     private Reservation reservation;
+
+    @JsonIgnore
 
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL )
     private List<Paiement> paiements = new ArrayList<>();

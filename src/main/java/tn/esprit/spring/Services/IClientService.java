@@ -1,5 +1,6 @@
 package tn.esprit.spring.Services;
 
+import tn.esprit.spring.entity.CategorieVehicule;
 import tn.esprit.spring.entity.Client;
 
 import java.util.List;
@@ -10,4 +11,7 @@ public interface IClientService {
     List<Client> listerTous();
     Client mettreAjour(Client client);
     void supprimer(Long id);
+
+    Client ajouterReservation(Client C);
+    List<Client>afficherParNomPrenomEtCategorieVehicule(String n, String p, CategorieVehicule cv);
 }

@@ -33,7 +33,7 @@ public class PaiementController {
     }
 
     @PutMapping("/updatepaiement")
-    public Paiement mettreAjour(@PathVariable Long id, @RequestBody Paiement paiement) {
+    public Paiement mettreAjour( @RequestBody Paiement paiement) {
         return paiementService.mettreAjour(paiement);
     }
 

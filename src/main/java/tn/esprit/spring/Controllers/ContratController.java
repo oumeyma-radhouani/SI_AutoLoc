@@ -33,7 +33,7 @@ public class ContratController {
     }
 
     @PutMapping("/mettreajourcontrat")
-    public Contrat mettreAjour(@PathVariable Long id, @RequestBody Contrat contrat) {
+    public Contrat mettreAjour( @RequestBody Contrat contrat) {
         return contratService.mettreAjour(contrat);
     }
 

@@ -1,5 +1,6 @@
 package tn.esprit.spring.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -22,6 +23,8 @@ public class Employe {
     private String prenom;
     @Enumerated(EnumType.STRING)
     private RoleEmploye role;
+
+    @JsonIgnore
 
     @ManyToOne
     private Agence agence;

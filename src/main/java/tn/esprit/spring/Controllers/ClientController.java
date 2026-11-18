@@ -29,13 +29,19 @@ public class ClientController {
     }
 
     @PutMapping("/mettreajourclient")
-    public Client mettreAjour(@PathVariable Long id, @RequestBody Client client) {
+    public Client mettreAjour( @RequestBody Client client) {
         return clientService.mettreAjour(client);
     }
 
-    @DeleteMapping("/deleteClient")
-
+    @DeleteMapping("/deleteClient/{id}")
     public void supprimer(@PathVariable Long id) {
         clientService.supprimer(id);
     }
+
+
+    @PostMapping("/AjouterClientReservation")
+    public Client ajouterReservation(@RequestBody Client c) {
+        return clientService.ajouterReservation(c);
+    }
+
 }

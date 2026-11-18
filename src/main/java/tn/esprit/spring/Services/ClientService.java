@@ -3,13 +3,16 @@ package tn.esprit.spring.Services;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.spring.entity.Client;
+import tn.esprit.spring.entity.Reservation;
 import tn.esprit.spring.repository.ClientRepository;
+import tn.esprit.spring.repository.ReservationRepository;
 
 import java.util.List;
 
 @Service
 @AllArgsConstructor
 public class ClientService implements  IClientService {
+    private final ReservationRepository reservationRepository;
     ClientRepository clientRepository;
 
     @Override
@@ -37,4 +40,19 @@ public class ClientService implements  IClientService {
         clientRepository.deleteById(id);
 
     }
+
+    @Override
+    public Client ajouterReservation(Client c) {
+        Client saved = clientRepository.save(c);
+        if (c.getReservations() != null) {
+            for (Reservation r : c.getReservations()) {
+                r.setClient(saved);
+                reservationRepository.save(r);
+            }
+        }
+        return saved;
+    }
 }
+
+
+
