@@ -30,8 +30,6 @@ public class Client {
     private String numPermis;
     private LocalDate dateInscription;
 
-    @JsonIgnore
-
     @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST)
     private List<Reservation> reservations = new ArrayList<>();
 }

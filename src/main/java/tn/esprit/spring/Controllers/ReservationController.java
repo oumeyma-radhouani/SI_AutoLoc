@@ -19,7 +19,7 @@ public class ReservationController {
     }
 
     @GetMapping("/getreservation/{id}")
-    public Reservation obtenirParId(@PathVariable  Long id) {
+    public Reservation obtenirParId(@PathVariable("id") Long id) {
         return reservationService.obtenirParId(id);
     }
 
@@ -34,7 +34,23 @@ public class ReservationController {
     }
 
     @DeleteMapping("/deletereservation/{id}")
-    public void supprimer(@PathVariable Long id)  {
+    public void supprimer(@PathVariable("id") Long id)  {
         reservationService.supprimer(id);
+    }
+
+    @PutMapping("/affecterReservationVehicule/{idr}/{idv}")
+    public Reservation affecterReservationVehicule(@PathVariable("idr") Long idr, @PathVariable("idv") Long idv) {
+        return reservationService.affecterReservationVehicule(idr, idv);
+    }
+
+    // Déclenchement manuel des méthodes Scheduler (pour les tester sans attendre minuit)
+    @PutMapping("/scheduler/terminerReservationsExpirees")
+    public void terminerReservationsExpirees() {
+        reservationService.terminerReservationsExpirees();
+    }
+
+    @PutMapping("/scheduler/terminerReservationsEtLibererVehicules")
+    public void terminerReservationsEtLibererVehicules() {
+        reservationService.terminerReservationsEtLibererVehicules();
     }
 }

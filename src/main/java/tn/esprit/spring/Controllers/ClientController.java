@@ -1,8 +1,10 @@
 package tn.esprit.spring.Controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IClientService;
+import tn.esprit.spring.entity.CategorieVehicule;
 import tn.esprit.spring.entity.Client;
 
 import java.util.List;
@@ -19,7 +21,7 @@ public class ClientController {
     }
 
     @GetMapping("/getclient/{id}")
-    public Client obtenirParId(@PathVariable Long id) {
+    public Client obtenirParId(@PathVariable("id") Long id) {
         return clientService.obtenirParId(id);
     }
 
@@ -34,7 +36,7 @@ public class ClientController {
     }
 
     @DeleteMapping("/deleteClient/{id}")
-    public void supprimer(@PathVariable Long id) {
+    public void supprimer(@PathVariable("id") Long id) {
         clientService.supprimer(id);
     }
 
@@ -42,6 +44,14 @@ public class ClientController {
     @PostMapping("/AjouterClientReservation")
     public Client ajouterReservation(@RequestBody Client c) {
         return clientService.ajouterReservation(c);
+    }
+
+    @Operation(summary = "30. Clients par nom, prénom et catégorie de véhicule réservé")
+    @GetMapping("/afficherParNomPrenomEtCategorieVehicule/{n}/{p}/{cv}")
+    public List<Client> afficherParNomPrenomEtCategorieVehicule(@PathVariable("n") String n,
+                                                                @PathVariable("p") String p,
+                                                                @PathVariable("cv") CategorieVehicule cv) {
+        return clientService.afficherParNomPrenomEtCategorieVehicule(n, p, cv);
     }
 
 }

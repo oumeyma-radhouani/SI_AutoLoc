@@ -9,6 +9,9 @@ public interface IClientService {
     Client creer (Client client);
     Client obtenirParId(Long id);
     List<Client> listerTous();
+
+    List<Client> ListerTous();
+
     Client mettreAjour(Client client);
     void supprimer(Long id);
 

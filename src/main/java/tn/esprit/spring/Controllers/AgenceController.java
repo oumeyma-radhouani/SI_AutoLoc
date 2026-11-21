@@ -32,7 +32,7 @@ public class AgenceController {
     public Agence mettreAjour( @RequestBody Agence agence) {
         return agenceService.mettreAjour(agence);
     }
-    @DeleteMapping("/deleteAgence")
+    @DeleteMapping("/deleteAgence/{id}")
     public void supprimer(@PathVariable("id") Long id) {
         agenceService.supprimer(id);
     }

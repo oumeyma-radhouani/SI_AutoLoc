@@ -10,4 +10,9 @@ public interface IReservationService {
     List<Reservation> listerTous();
     Reservation mettreAjour(Reservation reservation);
     void supprimer(Long id);
+    Reservation affecterReservationVehicule(long idr, long idv);
+
+    // Méthodes Scheduler
+    void terminerReservationsExpirees();
+    void terminerReservationsEtLibererVehicules();
 }
