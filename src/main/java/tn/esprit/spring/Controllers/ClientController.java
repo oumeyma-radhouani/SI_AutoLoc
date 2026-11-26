@@ -3,6 +3,7 @@ package tn.esprit.spring.Controllers;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.spring.DTOs.ClientDTO;
 import tn.esprit.spring.Services.IClientService;
 import tn.esprit.spring.entity.CategorieVehicule;
 import tn.esprit.spring.entity.Client;
@@ -52,6 +53,17 @@ public class ClientController {
                                                                 @PathVariable("p") String p,
                                                                 @PathVariable("cv") CategorieVehicule cv) {
         return clientService.afficherParNomPrenomEtCategorieVehicule(n, p, cv);
+    }
+
+
+    @GetMapping("/dto/{id}")
+    public ClientDTO getClientDTO(@PathVariable("id") Long id) {
+        return clientService.getClientDTO(id);
+    }
+
+    @GetMapping("/dto")
+    public List<ClientDTO> getClientsDTO() {
+        return clientService.getClientsDTO();
     }
 
 }

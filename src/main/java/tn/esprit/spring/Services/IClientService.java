@@ -1,5 +1,6 @@
 package tn.esprit.spring.Services;
 
+import tn.esprit.spring.DTOs.ClientDTO;
 import tn.esprit.spring.entity.CategorieVehicule;
 import tn.esprit.spring.entity.Client;
 
@@ -17,4 +18,8 @@ public interface IClientService {
 
     Client ajouterReservation(Client C);
     List<Client>afficherParNomPrenomEtCategorieVehicule(String n, String p, CategorieVehicule cv);
+
+    // DTO
+    ClientDTO getClientDTO(Long id);
+    List<ClientDTO> getClientsDTO();
 }
