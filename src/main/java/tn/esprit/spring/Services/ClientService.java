@@ -2,6 +2,7 @@ package tn.esprit.spring.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.spring.entity.CategorieVehicule;
 import tn.esprit.spring.entity.Client;
 import tn.esprit.spring.entity.Reservation;
 import tn.esprit.spring.repository.ClientRepository;
@@ -51,6 +52,11 @@ public class ClientService implements  IClientService {
             }
         }
         return saved;
+    }
+
+    @Override
+    public List<Client> afficherParNomPrenomEtCategorieVehicule(String n, String p, CategorieVehicule cv) {
+        return clientRepository.findByNomAndPrenomAndReservationsVehiculeCategorie(n, p, cv);
     }
 }
 

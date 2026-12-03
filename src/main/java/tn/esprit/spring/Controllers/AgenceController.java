@@ -3,7 +3,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IAgenceService;
+import tn.esprit.spring.dto.AgenceDTO;
 import tn.esprit.spring.entity.Agence;
+import tn.esprit.spring.mapper.AgenceMapper;
 
 import java.util.List;
 
@@ -13,26 +15,27 @@ import java.util.List;
 
 public class AgenceController {
     IAgenceService agenceService;
+    AgenceMapper agenceMapper;
 
     @PostMapping("/addagence")
-    public Agence creer(@RequestBody Agence agence) {
-        return agenceService.creer(agence);
+    public AgenceDTO creer(@RequestBody Agence agence) {
+        return agenceMapper.toDto(agenceService.creer(agence));
     }
     @GetMapping("/getagence/{id}")
-    public Agence obtenirParId(@PathVariable("id") Long id) {
-        return agenceService.obtenirParId(id);
+    public AgenceDTO obtenirParId(@PathVariable("id") Long id) {
+        return agenceMapper.toDto(agenceService.obtenirParId(id));
     }
     @GetMapping("/agences")
 
-    public List<Agence> listerTous() {
-        return agenceService.listerTous();
+    public List<AgenceDTO> listerTous() {
+        return agenceMapper.toDtoList(agenceService.listerTous());
     }
 
     @PutMapping("/mettreajours")
-    public Agence mettreAjour( @RequestBody Agence agence) {
-        return agenceService.mettreAjour(agence);
+    public AgenceDTO mettreAjour( @RequestBody Agence agence) {
+        return agenceMapper.toDto(agenceService.mettreAjour(agence));
     }
-    @DeleteMapping("/deleteAgence")
+    @DeleteMapping("/deleteAgence/{id}")
     public void supprimer(@PathVariable("id") Long id) {
         agenceService.supprimer(id);
     }

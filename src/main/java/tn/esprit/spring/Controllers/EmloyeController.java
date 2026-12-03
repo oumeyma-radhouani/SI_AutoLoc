@@ -5,7 +5,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IEmployeService;
+import tn.esprit.spring.dto.EmployeDTO;
 import tn.esprit.spring.entity.Employe;
+import tn.esprit.spring.mapper.EmployeMapper;
 
 import java.util.List;
 
@@ -17,36 +19,38 @@ import java.util.List;
 public class EmloyeController {
 
     private final IEmployeService employeService;
+
+    private final EmployeMapper employeMapper;
     @Operation(description = "cette methode permet de creer un employe")
     @PostMapping("/addemployee")
-    public Employe creer(@RequestBody Employe employe) {
-        return employeService.creer(employe);
+    public EmployeDTO creer(@RequestBody Employe employe) {
+        return employeMapper.toDto(employeService.creer(employe));
     }
 
-    @GetMapping("/getemployer")
-    public Employe obtenirParId(@PathVariable("id") Long id) {
-        return employeService.obtenirParId(id);
+    @GetMapping("/getemployer/{id}")
+    public EmployeDTO obtenirParId(@PathVariable("id") Long id) {
+        return employeMapper.toDto(employeService.obtenirParId(id));
     }
 
     @GetMapping("/employes")
-    public List<Employe> listerTous() {
-        return employeService.listerTous();
+    public List<EmployeDTO> listerTous() {
+        return employeMapper.toDtoList(employeService.listerTous());
     }
 
     @PutMapping("/mettreajours")
-    public Employe mettreAjour(
+    public EmployeDTO mettreAjour(
             @RequestBody Employe employe) {
-        return employeService.mettreAjour(employe);
+        return employeMapper.toDto(employeService.mettreAjour(employe));
     }
 
-    @DeleteMapping("/deleteEmployer")
+    @DeleteMapping("/deleteEmployer/{id}")
     public void supprimer(@PathVariable("id") Long id) {
         employeService.supprimer(id);
     }
 
     @PutMapping("/UpdateAgence/{iA}/{idE}")
-    public Employe affecterEmployeAgence(@PathVariable("iA") long iA, @PathVariable("idE") long idE) {
-        return  employeService.affecterEmployeAgence(iA,idE);
+    public EmployeDTO affecterEmployeAgence(@PathVariable("iA") long iA, @PathVariable("idE") long idE) {
+        return employeMapper.toDto(employeService.affecterEmployeAgence(iA,idE));
     }
 
 

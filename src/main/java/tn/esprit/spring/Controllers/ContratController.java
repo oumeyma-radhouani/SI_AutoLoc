@@ -4,7 +4,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IContratService;
+import tn.esprit.spring.dto.ContratDTO;
 import tn.esprit.spring.entity.Contrat;
+import tn.esprit.spring.mapper.ContratMapper;
 
 import java.util.List;
 
@@ -14,30 +16,31 @@ import java.util.List;
 
 public class ContratController {
     IContratService contratService;
+    ContratMapper contratMapper;
 
 
     @PostMapping("/addcontrat")
-    public Contrat creer(@RequestBody Contrat contrat) {
-        return contratService.creer(contrat);
+    public ContratDTO creer(@RequestBody Contrat contrat) {
+        return contratMapper.toDto(contratService.creer(contrat));
     }
 
     @GetMapping("/getcontrat/{id}")
 
-    public Contrat obtenirParId(@PathVariable Long id) {
-        return contratService.obtenirParId(id);
+    public ContratDTO obtenirParId(@PathVariable Long id) {
+        return contratMapper.toDto(contratService.obtenirParId(id));
     }
 
     @GetMapping("/contrats")
-    public List<Contrat> listerTous() {
-        return contratService.listerTous();
+    public List<ContratDTO> listerTous() {
+        return contratMapper.toDtoList(contratService.listerTous());
     }
 
     @PutMapping("/mettreajourcontrat")
-    public Contrat mettreAjour( @RequestBody Contrat contrat) {
-        return contratService.mettreAjour(contrat);
+    public ContratDTO mettreAjour( @RequestBody Contrat contrat) {
+        return contratMapper.toDto(contratService.mettreAjour(contrat));
     }
 
-    @DeleteMapping("/deleteContrat")
+    @DeleteMapping("/deleteContrat/{id}")
     public void supprimer(@PathVariable("id") Long id) {
         contratService.supprimer(id);
     }

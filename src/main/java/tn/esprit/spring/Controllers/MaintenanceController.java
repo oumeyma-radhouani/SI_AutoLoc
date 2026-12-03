@@ -4,7 +4,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IMaintenanceService;
+import tn.esprit.spring.dto.MaintenanceDTO;
 import tn.esprit.spring.entity.Maintenance;
+import tn.esprit.spring.mapper.MaintenanceMapper;
 
 import java.util.List;
 
@@ -13,28 +15,29 @@ import java.util.List;
 @RequestMapping("/maintenance")
 public class MaintenanceController {
     IMaintenanceService maintenanceService;
+    MaintenanceMapper maintenanceMapper;
 
     @PostMapping("/addmaintenance")
-    public Maintenance creer(@RequestBody Maintenance maintenance) {
-        return maintenanceService.creer(maintenance);
+    public MaintenanceDTO creer(@RequestBody Maintenance maintenance) {
+        return maintenanceMapper.toDto(maintenanceService.creer(maintenance));
     }
 
     @GetMapping("/getmaintenance/{id}")
-    public Maintenance obtenirParId(@PathVariable  Long id) {
-        return maintenanceService.obtenirParId(id);
+    public MaintenanceDTO obtenirParId(@PathVariable  Long id) {
+        return maintenanceMapper.toDto(maintenanceService.obtenirParId(id));
     }
 
     @GetMapping("/maintenances")
-    public List<Maintenance> listerTous() {
-        return maintenanceService.listerTous();
+    public List<MaintenanceDTO> listerTous() {
+        return maintenanceMapper.toDtoList(maintenanceService.listerTous());
     }
 
     @PutMapping("/updatemaintenance")
-    public Maintenance mettreAjour( @RequestBody Maintenance maintenance) {
-        return maintenanceService.mettreAjour(maintenance);
+    public MaintenanceDTO mettreAjour( @RequestBody Maintenance maintenance) {
+        return maintenanceMapper.toDto(maintenanceService.mettreAjour(maintenance));
     }
 
-    @DeleteMapping("/deletemaintenance")
+    @DeleteMapping("/deletemaintenance/{id}")
     public void supprimer(@PathVariable  Long id) {
         maintenanceService.supprimer(id);
     }

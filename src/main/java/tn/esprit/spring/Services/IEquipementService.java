@@ -1,5 +1,6 @@
 package tn.esprit.spring.Services;
 
+import tn.esprit.spring.dto.EquipementDTO;
 import tn.esprit.spring.entity.Equipement;
 
 import java.util.List;
@@ -10,4 +11,7 @@ public interface IEquipementService {
     List<Equipement> listerTous();
     Equipement mettreAjour(Equipement equipement);
     void supprimer(Long id);
+
+    // Lecture via projection JPQL -> DTO
+    List<EquipementDTO> listerTousDto();
 }

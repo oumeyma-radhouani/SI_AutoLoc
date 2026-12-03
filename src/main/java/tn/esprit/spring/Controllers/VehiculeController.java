@@ -4,7 +4,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IVehiculeService;
+import tn.esprit.spring.dto.VehiculeDTO;
 import tn.esprit.spring.entity.Vehicule;
+import tn.esprit.spring.mapper.VehiculeMapper;
 
 import java.util.List;
 
@@ -13,34 +15,35 @@ import java.util.List;
 @RequestMapping("/vehicule")
 public class VehiculeController {
     IVehiculeService vehiculeService;
+    VehiculeMapper vehiculeMapper;
 
     @PostMapping("/addvehicule")
-    public Vehicule creer(@RequestBody Vehicule vehicule) {
-        return vehiculeService.creer(vehicule);
+    public VehiculeDTO creer(@RequestBody Vehicule vehicule) {
+        return vehiculeMapper.toDto(vehiculeService.creer(vehicule));
     }
 
     @GetMapping("/getvehicule/{id}")
-    public Vehicule obtenirParId(@PathVariable Long id) {
-        return vehiculeService.obtenirParId(id);
+    public VehiculeDTO obtenirParId(@PathVariable Long id) {
+        return vehiculeMapper.toDto(vehiculeService.obtenirParId(id));
     }
 
     @GetMapping("/vehicules")
-    public List<Vehicule> listerTous() {
-        return vehiculeService.listerTous();
+    public List<VehiculeDTO> listerTous() {
+        return vehiculeMapper.toDtoList(vehiculeService.listerTous());
     }
 
     @PutMapping("/updatevehicules")
-    public Vehicule mettreAjour( @RequestBody Vehicule vehicule) {
-        return vehiculeService.mettreAjour(vehicule);
+    public VehiculeDTO mettreAjour( @RequestBody Vehicule vehicule) {
+        return vehiculeMapper.toDto(vehiculeService.mettreAjour(vehicule));
     }
 
-    @DeleteMapping("/deletevehicule")
+    @DeleteMapping("/deletevehicule/{id}")
     public void supprimer(@PathVariable Long id) {
         vehiculeService.supprimer(id);
     }
     @PutMapping("/affecterVehiculeEq/{idv}/{ide}")
-    public Vehicule affecterVehiculeEquipement(@PathVariable Long idv, @PathVariable Long ide) {
-        return vehiculeService.affecterVehiculeEquipement(idv, ide);
+    public VehiculeDTO affecterVehiculeEquipement(@PathVariable Long idv, @PathVariable Long ide) {
+        return vehiculeMapper.toDto(vehiculeService.affecterVehiculeEquipement(idv, ide));
     }
 
 

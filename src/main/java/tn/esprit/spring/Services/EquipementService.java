@@ -2,6 +2,7 @@ package tn.esprit.spring.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.spring.dto.EquipementDTO;
 import tn.esprit.spring.entity.Equipement;
 import tn.esprit.spring.repository.EquipementRepository;
 
@@ -36,5 +37,10 @@ public class EquipementService implements IEquipementService {
     public void supprimer(Long id) {
         equipementRepository.deleteById(id);
 
+    }
+
+    @Override
+    public List<EquipementDTO> listerTousDto() {
+        return equipementRepository.findAllDto();
     }
 }

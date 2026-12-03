@@ -3,7 +3,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IClientService;
+import tn.esprit.spring.dto.ClientDTO;
 import tn.esprit.spring.entity.Client;
+import tn.esprit.spring.mapper.ClientMapper;
 
 import java.util.List;
 
@@ -12,25 +14,26 @@ import java.util.List;
 @RequestMapping("/client")
 public class ClientController {
     IClientService clientService;
+    ClientMapper clientMapper;
 
     @PostMapping("/addclient")
-    public Client creer(@RequestBody Client client) {
-        return clientService.creer(client);
+    public ClientDTO creer(@RequestBody Client client) {
+        return clientMapper.toDto(clientService.creer(client));
     }
 
     @GetMapping("/getclient/{id}")
-    public Client obtenirParId(@PathVariable Long id) {
-        return clientService.obtenirParId(id);
+    public ClientDTO obtenirParId(@PathVariable Long id) {
+        return clientMapper.toDto(clientService.obtenirParId(id));
     }
 
     @GetMapping("/clients")
-    public List<Client> listerTous() {
-        return clientService.listerTous();
+    public List<ClientDTO> listerTous() {
+        return clientMapper.toDtoList(clientService.listerTous());
     }
 
     @PutMapping("/mettreajourclient")
-    public Client mettreAjour( @RequestBody Client client) {
-        return clientService.mettreAjour(client);
+    public ClientDTO mettreAjour( @RequestBody Client client) {
+        return clientMapper.toDto(clientService.mettreAjour(client));
     }
 
     @DeleteMapping("/deleteClient/{id}")
@@ -40,8 +43,8 @@ public class ClientController {
 
 
     @PostMapping("/AjouterClientReservation")
-    public Client ajouterReservation(@RequestBody Client c) {
-        return clientService.ajouterReservation(c);
+    public ClientDTO ajouterReservation(@RequestBody Client c) {
+        return clientMapper.toDto(clientService.ajouterReservation(c));
     }
 
 }

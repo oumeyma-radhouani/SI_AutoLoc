@@ -1,9 +1,12 @@
 package tn.esprit.spring.Controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IReservationService;
+import tn.esprit.spring.dto.ReservationDTO;
 import tn.esprit.spring.entity.Reservation;
+import tn.esprit.spring.mapper.ReservationMapper;
 
 import java.util.List;
 
@@ -12,29 +15,49 @@ import java.util.List;
 @RequestMapping("/reservation")
 public class ReservationController {
     IReservationService reservationService;
+    ReservationMapper reservationMapper;
 
     @PostMapping("/addreservation")
-    public Reservation creer(@RequestBody Reservation reservation) {
-        return reservationService.creer(reservation);
+    public ReservationDTO creer(@RequestBody Reservation reservation) {
+        return reservationMapper.toDto(reservationService.creer(reservation));
     }
 
     @GetMapping("/getreservation/{id}")
-    public Reservation obtenirParId(@PathVariable  Long id) {
-        return reservationService.obtenirParId(id);
+    public ReservationDTO obtenirParId(@PathVariable("id") Long id) {
+        return reservationService.obtenirDtoParId(id); // Méthode 3 : projection JPQL
     }
 
     @GetMapping("/reservations")
-    public List<Reservation> listerTous() {
-        return reservationService.listerTous();
+    public List<ReservationDTO> listerTous() {
+        return reservationService.listerTousDto(); // Méthode 3 : projection JPQL
     }
 
     @PutMapping("/updatereservation")
-    public Reservation mettreAjour(@RequestBody Reservation reservation) {
-        return reservationService.mettreAjour(reservation);
+    public ReservationDTO mettreAjour(@RequestBody Reservation reservation) {
+        return reservationMapper.toDto(reservationService.mettreAjour(reservation));
     }
 
     @DeleteMapping("/deletereservation/{id}")
-    public void supprimer(@PathVariable Long id)  {
+    public void supprimer(@PathVariable("id") Long id)  {
         reservationService.supprimer(id);
+    }
+
+    @PutMapping("/affecterReservationVehicule/{idr}/{idv}")
+    public ReservationDTO affecterReservationVehicule(@PathVariable("idr") Long idr, @PathVariable("idv") Long idv) {
+        return reservationMapper.toDto(reservationService.affecterReservationVehicule(idr, idv));
+    }
+
+    // ---- Déclenchement manuel des schedulers (pour tester sans attendre minuit) ----
+
+    @Operation(summary = "Scheduler 1 : passer les réservations expirées de CONFIRMEE à TERMINEE")
+    @PutMapping("/scheduler/terminerReservationsExpirees")
+    public void terminerReservationsExpirees() {
+        reservationService.terminerReservationsExpirees();
+    }
+
+    @Operation(summary = "Scheduler 2 : terminer les réservations expirées et libérer les véhicules")
+    @PutMapping("/scheduler/terminerEtLibererVehicules")
+    public void terminerReservationsEtLibererVehicules() {
+        reservationService.terminerReservationsEtLibererVehicules();
     }
 }

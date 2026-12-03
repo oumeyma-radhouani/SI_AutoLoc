@@ -1,6 +1,6 @@
 package tn.esprit.spring.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -30,8 +30,9 @@ public class Client {
     private String numPermis;
     private LocalDate dateInscription;
 
-    @JsonIgnore
-
+    // WRITE_ONLY : accepté dans le corps de la requête (ex. /AjouterClientReservation)
+    // mais jamais sérialisé en réponse (pas de boucle Client <-> Reservation)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST)
     private List<Reservation> reservations = new ArrayList<>();
 }

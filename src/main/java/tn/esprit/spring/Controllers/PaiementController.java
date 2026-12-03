@@ -4,7 +4,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IPaiementService;
+import tn.esprit.spring.dto.PaiementDTO;
 import tn.esprit.spring.entity.Paiement;
+import tn.esprit.spring.mapper.PaiementMapper;
 
 import java.util.List;
 
@@ -14,30 +16,31 @@ import java.util.List;
 
 public class PaiementController {
     IPaiementService paiementService;
+    PaiementMapper paiementMapper;
 
     @PostMapping("/addpaiement")
 
-    public Paiement creer(@RequestBody Paiement paiement) {
-        return paiementService.creer(paiement);
+    public PaiementDTO creer(@RequestBody Paiement paiement) {
+        return paiementMapper.toDto(paiementService.creer(paiement));
     }
 
     @GetMapping("/getpaiement/{id}")
 
-    public Paiement obtenirParId(@PathVariable Long id) {
-        return paiementService.obtenirParId(id);
+    public PaiementDTO obtenirParId(@PathVariable Long id) {
+        return paiementMapper.toDto(paiementService.obtenirParId(id));
     }
 
     @GetMapping("/paiements")
-    public List<Paiement> listerTous() {
-        return paiementService.listerTous();
+    public List<PaiementDTO> listerTous() {
+        return paiementMapper.toDtoList(paiementService.listerTous());
     }
 
     @PutMapping("/updatepaiement")
-    public Paiement mettreAjour( @RequestBody Paiement paiement) {
-        return paiementService.mettreAjour(paiement);
+    public PaiementDTO mettreAjour( @RequestBody Paiement paiement) {
+        return paiementMapper.toDto(paiementService.mettreAjour(paiement));
     }
 
-    @DeleteMapping("/deletepaiement")
+    @DeleteMapping("/deletepaiement/{id}")
     public void supprimer(@PathVariable Long id) {
         paiementService.supprimer(id);
     }

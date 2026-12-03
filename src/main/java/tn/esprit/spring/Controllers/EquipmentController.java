@@ -4,7 +4,9 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IEquipementService;
 import tn.esprit.spring.entity.Employe;
+import tn.esprit.spring.dto.EquipementDTO;
 import tn.esprit.spring.entity.Equipement;
+import tn.esprit.spring.mapper.EquipementMapper;
 
 import java.util.List;
 
@@ -15,28 +17,29 @@ import java.util.List;
 
 public class EquipmentController {
     IEquipementService equipementService;
+    EquipementMapper equipementMapper;
 
     @PostMapping("/addequipment")
-    public Equipement creer(@RequestBody Equipement equipement) {
-        return equipementService.creer(equipement);
+    public EquipementDTO creer(@RequestBody Equipement equipement) {
+        return equipementMapper.toDto(equipementService.creer(equipement));
     }
 
     @GetMapping("/getequipment/{id}")
-    public Equipement obtenirParId(@PathVariable Long id) {
-        return equipementService.obtenirParId(id);
+    public EquipementDTO obtenirParId(@PathVariable Long id) {
+        return equipementMapper.toDto(equipementService.obtenirParId(id));
     }
 
     @GetMapping("/equipments")
-    public List<Equipement> listerTous() {
-        return equipementService.listerTous();
+    public List<EquipementDTO> listerTous() {
+        return equipementService.listerTousDto(); // Méthode 3 : projection JPQL
     }
 
     @PutMapping("/mettreajourequipement")
-    public Equipement mettreAjour( @RequestBody Equipement equipement) {
-        return equipementService.mettreAjour(equipement);
+    public EquipementDTO mettreAjour( @RequestBody Equipement equipement) {
+        return equipementMapper.toDto(equipementService.mettreAjour(equipement));
     }
 
-    @DeleteMapping("/deleteEquipement")
+    @DeleteMapping("/deleteEquipement/{id}")
     public void supprimer( @PathVariable Long id) {
         equipementService.supprimer(id);
     }
