@@ -12,9 +12,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PaiementDTO {
-    private Long idPaiement;
     private BigDecimal montant;
     private LocalDate datePaiement;
     private ModePaiement modePaiement;
-    private Long idContrat;
 }

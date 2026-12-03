@@ -11,9 +11,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ContratDTO {
-    private Long idContrat;
     private LocalDate dateSignature;
     private BigDecimal montantTotal;
     private boolean valide;
-    private Long idReservation;
 }

@@ -9,7 +9,6 @@ import tn.esprit.spring.entity.RoleEmploye;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EmployeDTO {
-    private Long idEmploye;
     private String nom;
     private String prenom;
     private RoleEmploye role;

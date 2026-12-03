@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AgenceDTO {
-    private Long idAgence;
     private String nom;
     private String ville;
     private String adresse;

@@ -13,7 +13,7 @@ public class EmployeMapper {
     public EmployeDTO toDto(Employe e) {
         if (e == null) return null;
         String nomAgence = e.getAgence() != null ? e.getAgence().getNom() : null;
-        return new EmployeDTO(e.getIdEmploye(), e.getNom(), e.getPrenom(), e.getRole(), nomAgence);
+        return new EmployeDTO(e.getNom(), e.getPrenom(), e.getRole(), nomAgence);
     }
 
     public List<EmployeDTO> toDtoList(List<Employe> employes) {

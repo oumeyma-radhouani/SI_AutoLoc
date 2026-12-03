@@ -12,7 +12,7 @@ public class AgenceMapper {
 
     public AgenceDTO toDto(Agence a) {
         if (a == null) return null;
-        return new AgenceDTO(a.getIdAgence(), a.getNom(), a.getVille(), a.getAdresse(), a.getTelephone());
+        return new AgenceDTO(a.getNom(), a.getVille(), a.getAdresse(), a.getTelephone());
     }
 
     public List<AgenceDTO> toDtoList(List<Agence> agences) {

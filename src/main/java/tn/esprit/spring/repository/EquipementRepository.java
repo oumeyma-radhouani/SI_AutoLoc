@@ -10,6 +10,6 @@ import java.util.List;
 public interface EquipementRepository  extends JpaRepository<Equipement,Long> {
 
     // Méthode 3 : DTO construit directement en JPQL (sans jointure)
-    @Query("SELECT new tn.esprit.spring.DTOs.EquipementDTO(e.idEquipement, e.libelle) FROM Equipement e")
+    @Query("SELECT new tn.esprit.spring.DTOs.EquipementDTO(e.libelle) FROM Equipement e")
     List<EquipementDTO> findAllDto();
 }

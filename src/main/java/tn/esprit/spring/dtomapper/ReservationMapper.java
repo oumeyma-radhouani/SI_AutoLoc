@@ -14,7 +14,6 @@ public interface ReservationMapper {
     @Mapping(target = "nomClient", source = "client.nom")
     @Mapping(target = "prenomClient", source = "client.prenom")
     @Mapping(target = "immatriculationVehicule", source = "vehicule.immatriculation")
-    @Mapping(target = "idContrat", source = "contrat.idContrat")
     ReservationDTO toDto(Reservation reservation);
 
     List<ReservationDTO> toDtoList(List<Reservation> list);

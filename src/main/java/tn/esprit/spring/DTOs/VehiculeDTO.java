@@ -12,7 +12,6 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class VehiculeDTO {
-    private Long idVehicule;
     private String immatriculation;
     private String marque;
     private String modele;
