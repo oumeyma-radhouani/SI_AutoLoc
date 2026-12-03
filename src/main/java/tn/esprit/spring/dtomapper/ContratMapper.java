@@ -1,8 +1,8 @@
-package tn.esprit.spring.mapper;
+package tn.esprit.spring.dtomapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import tn.esprit.spring.dto.ContratDTO;
+import tn.esprit.spring.DTOs.ContratDTO;
 import tn.esprit.spring.entity.Contrat;
 
 import java.util.List;

@@ -4,9 +4,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IPaiementService;
-import tn.esprit.spring.dto.PaiementDTO;
+import tn.esprit.spring.DTOs.PaiementDTO;
 import tn.esprit.spring.entity.Paiement;
-import tn.esprit.spring.mapper.PaiementMapper;
+import tn.esprit.spring.dtomapper.PaiementMapper;
 
 import java.util.List;
 

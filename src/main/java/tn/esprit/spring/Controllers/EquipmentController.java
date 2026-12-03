@@ -4,9 +4,9 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IEquipementService;
 import tn.esprit.spring.entity.Employe;
-import tn.esprit.spring.dto.EquipementDTO;
+import tn.esprit.spring.DTOs.EquipementDTO;
 import tn.esprit.spring.entity.Equipement;
-import tn.esprit.spring.mapper.EquipementMapper;
+import tn.esprit.spring.dtomapper.EquipementMapper;
 
 import java.util.List;
 

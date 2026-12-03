@@ -7,5 +7,5 @@ import tn.esprit.spring.entity.Client;
 import java.util.List;
 
 public interface ClientRepository extends JpaRepository<Client, Long> {
-    List<Client> findByNomAndPrenomAndReservationsVehiculeCategorie(String nom, String prenom, CategorieVehicule categorie);
+    List<Client> findByNomAndPrenomAndReservationsVehiculeCategorie(String nom, String prenom, CategorieVehicule cat);
 }

@@ -1,4 +1,4 @@
-package tn.esprit.spring.dto;
+package tn.esprit.spring.DTOs;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

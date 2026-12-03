@@ -4,9 +4,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IContratService;
-import tn.esprit.spring.dto.ContratDTO;
+import tn.esprit.spring.DTOs.ContratDTO;
 import tn.esprit.spring.entity.Contrat;
-import tn.esprit.spring.mapper.ContratMapper;
+import tn.esprit.spring.dtomapper.ContratMapper;
 
 import java.util.List;
 

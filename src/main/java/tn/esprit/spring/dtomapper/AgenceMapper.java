@@ -1,7 +1,7 @@
-package tn.esprit.spring.mapper;
+package tn.esprit.spring.dtomapper;
 
 import org.springframework.stereotype.Component;
-import tn.esprit.spring.dto.AgenceDTO;
+import tn.esprit.spring.DTOs.AgenceDTO;
 import tn.esprit.spring.entity.Agence;
 
 import java.util.List;

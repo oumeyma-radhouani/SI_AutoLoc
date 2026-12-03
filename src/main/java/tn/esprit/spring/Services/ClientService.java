@@ -2,6 +2,8 @@ package tn.esprit.spring.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.spring.DTOs.ClientDTO;
+import tn.esprit.spring.dtomapper.ClientMapper;
 import tn.esprit.spring.entity.CategorieVehicule;
 import tn.esprit.spring.entity.Client;
 import tn.esprit.spring.entity.Reservation;
@@ -12,18 +14,21 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
-public class ClientService implements  IClientService {
+public class ClientService implements IClientService {
     private final ReservationRepository reservationRepository;
     ClientRepository clientRepository;
+    ClientMapper clientMapper;
 
     @Override
     public Client creer(Client client) {
-        return clientRepository.save(client);
+        return clientRepository.save(client) ;
+
     }
 
     @Override
     public Client obtenirParId(Long id) {
         return clientRepository.findById(id).orElse(null);
+
     }
 
     @Override
@@ -43,20 +48,34 @@ public class ClientService implements  IClientService {
     }
 
     @Override
-    public Client ajouterReservation(Client c) {
-        Client saved = clientRepository.save(c);
-        if (c.getReservations() != null) {
-            for (Reservation r : c.getReservations()) {
-                r.setClient(saved);
-                reservationRepository.save(r);
-            }
+    public Client ajouterReservation(Client client) {
+
+        clientRepository.save(client);
+        for (Reservation resa : client.getReservations()) {
+
+            resa.setClient(client);
+            reservationRepository.save(resa);
         }
-        return saved;
+        return client;
+
     }
 
     @Override
     public List<Client> afficherParNomPrenomEtCategorieVehicule(String n, String p, CategorieVehicule cv) {
         return clientRepository.findByNomAndPrenomAndReservationsVehiculeCategorie(n, p, cv);
+    }
+
+    // MapStruct
+
+    @Override
+    public ClientDTO getClientDTO(Long id) {
+        Client client = clientRepository.findById(id).orElse(null);
+        return clientMapper.toDto(client);
+    }
+
+    @Override
+    public List<ClientDTO> getClientsDTO() {
+        return clientMapper.toDtos(clientRepository.findAll());
     }
 }
 

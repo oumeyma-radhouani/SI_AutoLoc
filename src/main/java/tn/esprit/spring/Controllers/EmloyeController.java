@@ -5,9 +5,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IEmployeService;
-import tn.esprit.spring.dto.EmployeDTO;
+import tn.esprit.spring.DTOs.EmployeDTO;
 import tn.esprit.spring.entity.Employe;
-import tn.esprit.spring.mapper.EmployeMapper;
+import tn.esprit.spring.dtomapper.EmployeMapper;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
 package tn.esprit.spring.Services;
 
-import tn.esprit.spring.dto.ReservationDTO;
+import tn.esprit.spring.DTOs.ReservationDTO;
 import tn.esprit.spring.entity.Reservation;
 
 import java.util.List;
@@ -13,8 +13,8 @@ public interface IReservationService {
     void supprimer(Long id);
     Reservation affecterReservationVehicule(long idr, long idv);
 
+    // Méthodes Scheduler
     void terminerReservationsExpirees();
-
     void terminerReservationsEtLibererVehicules();
 
     // Lecture via projection JPQL -> DTO

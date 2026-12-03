@@ -3,9 +3,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IAgenceService;
-import tn.esprit.spring.dto.AgenceDTO;
+import tn.esprit.spring.DTOs.AgenceDTO;
 import tn.esprit.spring.entity.Agence;
-import tn.esprit.spring.mapper.AgenceMapper;
+import tn.esprit.spring.dtomapper.AgenceMapper;
 
 import java.util.List;
 

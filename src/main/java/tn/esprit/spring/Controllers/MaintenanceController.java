@@ -4,9 +4,9 @@ package tn.esprit.spring.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.spring.Services.IMaintenanceService;
-import tn.esprit.spring.dto.MaintenanceDTO;
+import tn.esprit.spring.DTOs.MaintenanceDTO;
 import tn.esprit.spring.entity.Maintenance;
-import tn.esprit.spring.mapper.MaintenanceMapper;
+import tn.esprit.spring.dtomapper.MaintenanceMapper;
 
 import java.util.List;
 

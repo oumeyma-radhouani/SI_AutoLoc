@@ -1,4 +1,4 @@
-package tn.esprit.spring.dto;
+package tn.esprit.spring.DTOs;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class ReservationDTO {
     // L'ordre des champs = ordre du constructeur utilisé dans la requête JPQL
-    // (ReservationRepository : SELECT new tn.esprit.spring.dto.ReservationDTO(...))
+    // (ReservationRepository : SELECT new tn.esprit.spring.DTOs.ReservationDTO(...))
     private Long idReservation;
     private LocalDate dateDebut;
     private LocalDate dateFin;

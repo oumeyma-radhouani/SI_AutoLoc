@@ -1,8 +1,8 @@
-package tn.esprit.spring.mapper;
+package tn.esprit.spring.dtomapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import tn.esprit.spring.dto.PaiementDTO;
+import tn.esprit.spring.DTOs.PaiementDTO;
 import tn.esprit.spring.entity.Paiement;
 
 import java.util.List;

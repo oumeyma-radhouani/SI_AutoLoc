@@ -1,8 +1,8 @@
-package tn.esprit.spring.mapper;
+package tn.esprit.spring.dtomapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import tn.esprit.spring.dto.ReservationDTO;
+import tn.esprit.spring.DTOs.ReservationDTO;
 import tn.esprit.spring.entity.Reservation;
 
 import java.util.List;

@@ -1,7 +1,7 @@
-package tn.esprit.spring.mapper;
+package tn.esprit.spring.dtomapper;
 
 import org.mapstruct.Mapper;
-import tn.esprit.spring.dto.EquipementDTO;
+import tn.esprit.spring.DTOs.EquipementDTO;
 import tn.esprit.spring.entity.Equipement;
 
 import java.util.List;

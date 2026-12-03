@@ -1,6 +1,6 @@
 package tn.esprit.spring.Services;
 
-import tn.esprit.spring.dto.EquipementDTO;
+import tn.esprit.spring.DTOs.EquipementDTO;
 import tn.esprit.spring.entity.Equipement;
 
 import java.util.List;

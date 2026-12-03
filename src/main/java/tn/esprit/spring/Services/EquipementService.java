@@ -2,7 +2,7 @@ package tn.esprit.spring.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import tn.esprit.spring.dto.EquipementDTO;
+import tn.esprit.spring.DTOs.EquipementDTO;
 import tn.esprit.spring.entity.Equipement;
 import tn.esprit.spring.repository.EquipementRepository;
 

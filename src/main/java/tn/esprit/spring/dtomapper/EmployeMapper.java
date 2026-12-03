@@ -1,7 +1,7 @@
-package tn.esprit.spring.mapper;
+package tn.esprit.spring.dtomapper;
 
 import org.springframework.stereotype.Component;
-import tn.esprit.spring.dto.EmployeDTO;
+import tn.esprit.spring.DTOs.EmployeDTO;
 import tn.esprit.spring.entity.Employe;
 
 import java.util.List;
